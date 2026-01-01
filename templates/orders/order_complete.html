@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm mt-5">
+                    <div class="card-body text-center p-5">
+                        <i class="fas fa-check-circle text-success mb-4" style="font-size: 80px;"></i>
+                        <h2 class="card-title">Payment Successful!</h2>
+                        <p class="lead">Thank you for your purchase, <strong>{{ order.first_name }} {{ order.last_name }}</strong>.</p>
+                        <hr>
+                        
+                        <div class="row text-left mt-4">
+                            <div class="col-sm-6">
+                                <h5>Order Summary</h5>
+                                <p><strong>Order Number:</strong> #{{ order.order_number }}</p>
+                                <p><strong>Transaction ID:</strong> {{ transID }}</p>
+                                <p><strong>Total Amount:</strong> Rs. {{ order.order_total }}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h5>Shipping Address</h5>
+                                <p>
+                                    {{ order.address_line_1 }}<br>
+                                    {% if order.address_line_2 %}{{ order.address_line_2 }}<br>{% endif %}
+                                    {{ order.city }}, {{ order.state }}<br>
+                                    {{ order.country }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            <a href="{% url 'store' %}" class="btn btn-dark btn-lg px-5">Continue Shopping</a>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

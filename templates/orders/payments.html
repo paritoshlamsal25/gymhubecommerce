@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+        <div class="row">
+            <aside class="col-lg-8">
+                <div class="card">
+                    <h5 class="card-header">Billing Address</h5>
+                    <div class="card-body">
+                        <p class="card-text mb-0">{{ order.full_name }}</p>
+                        <p class="card-text mb-0">{{ order.full_address }}</p>
+                        <p class="card-text mb-0">{{ order.city }}, {{ order.state }}</p>
+                        <p class="card-text mb-0">{{ order.country }}</p>
+                        <p class="card-text mb-0">{{ order.email }}</p>
+                        <p class="card-text mb-0">{{ order.phone }}</p>
+                        {% if order.order_note %}
+                        <b>Order Note: </b> {{ order.order_note }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h5 class="card-header">Payment Method</h5>
+                    <div class="card-body">
+                        <p class="card-text">eSewa (EPAY v2)</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h5 class="card-header">Review Products</h5>
+                    <div class="card-body">
+                        <table class="table table-borderless table-shopping-cart">
+                            <thead class="text-muted">
+                                <tr class="small text-uppercase">
+                                    <th scope="col">Product</th>
+                                    <th scope="col" width="120">Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cart_item in cart_items %}
+                                <tr>
+                                    <td>
+                                        <figure class="itemside align-items-center">
+                                            <div class="aside"><img src="{{ cart_item.product.image.url }}" class="img-sm" style="width: 50px;"></div>
+                                            <figcaption class="info">
+                                                <a href="{{ cart_item.product.get_url }}" class="title text-dark">{{ cart_item.product.product_name }}</a>
+                                                <p class="text-muted small">Each: Rs {{ cart_item.product.price }}</p>
+                                            </figcaption>
+                                        </figure>
+                                    </td>
+                                    <td class="text-center">
+                                        <label>{{ cart_item.quantity }}</label>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </aside>
+
+            <aside class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <dl class="dlist-align">
+                            <dt>Total price:</dt>
+                            <dd class="text-right"> Rs {{ total }}</dd>
+                        </dl>
+                        <dl class="dlist-align">
+                            <dt>Tax:</dt>
+                            <dd class="text-right"> Rs {{ tax }}</dd>
+                        </dl>
+                        <dl class="dlist-align">
+                            <dt>Total:</dt>
+                            <dd class="text-right text-dark b"><strong>Rs {{ grand_total }}</strong></dd>
+                        </dl>
+                        <hr>
+                        <p class="text-center mb-3">
+                            <img src="{% static './images/icons/esewa.png' %}" height="30">
+                        </p>
+
+                        <form action="https://rc-epay.esewa.com.np/api/epay/main/v2/form" method="POST">
+    <input type="hidden" name="amount" value="{{ total }}" required>
+    <input type="hidden" name="tax_amount" value="{{ tax }}" required>
+    <input type="hidden" name="total_amount" value="{{ grand_total }}" required>
+    
+    <input type="hidden" name="transaction_uuid" value="{{ transaction_uuid }}" required>
+    
+    <input type="hidden" name="product_code" value="{{ product_code }}" required>
+    
+    <input type="hidden" name="product_service_charge" value="0" required>
+    <input type="hidden" name="product_delivery_charge" value="0" required>
+    
+    <input type="hidden" name="success_url" value="http://127.0.0.1:8000/orders/payment_success/" required>
+    <input type="hidden" name="failure_url" value="http://127.0.0.1:8000/orders/payment_failed/" required>
+    
+    <input type="hidden" name="signed_field_names" value="total_amount,transaction_uuid,product_code" required>
+    <input type="hidden" name="signature" value="{{ signature }}" required>
+    
+    <button type="submit" class="btn btn-dark btn-block">Pay with eSewa</button>
+</form>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

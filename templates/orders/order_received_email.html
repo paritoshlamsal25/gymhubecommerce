@@ -1,0 +1,23 @@
+{% autoescape off %}
+
+Hi {{ user.first_name }},
+
+Thank you for your purchase! We have received your payment via eSewa and your order is now being processed.
+
+Order Details:
+Order Number: #{{ order.order_number }}
+Transaction ID: {{ order.payment.payment_id }}
+Total Amount: Rs. {{ order.order_total }}
+
+Shipping Address:
+{{ order.full_name }}
+{{ order.address_line_1 }}
+{{ order.city }}, {{ order.state }}
+{{ order.country }}
+
+If you think it's not you, please ignore this email.
+
+Thank you,
+Gym Hub Team
+
+{% endautoescape %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-content padding-y bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+                <div class="card shadow-sm mt-5">
+                    <div class="card-body p-5">
+                        <i class="fas fa-times-circle text-danger mb-4" style="font-size: 80px;"></i>
+                        <h2 class="card-title">Payment Failed</h2>
+                        <p class="lead text-muted">We couldn't process your eSewa payment. This might be due to a cancellation or a technical issue.</p>
+                        <hr>
+                        <p>Don't worry, your order has been saved but not yet placed.</p>
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'checkout' %}" class="btn btn-warning btn-lg px-4">Try Again</a>
+                            <a href="{% url 'store' %}" class="btn btn-light btn-lg px-4 ml-2">Back to Shop</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
