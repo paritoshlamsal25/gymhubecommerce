@@ -67,6 +67,12 @@ class Account(AbstractBaseUser):
     def has_module_perms(self, add_label):
         return True
 
+    def get_all_permissions(self, obj=None):
+        """Returns a set of all permissions for the user (required by Admin)."""
+        # This method is what the Admin template calls. Returning an empty set is sufficient
+        # to stop the AttributeError if you don't need detailed permissions logic.
+        return set()
+
 
 class UserProfile(models.Model):
     user = models.OneToOneField(Account, on_delete=models.CASCADE)

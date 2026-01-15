@@ -15,22 +15,47 @@ def store(request, category_slug=None):
     if category_slug != None:
         categories = get_object_or_404(Category, slug=category_slug)
         products = Product.objects.filter(category=categories, is_available=True)
-        paginator = Paginator(products, 1)
-        page = request.GET.get("page")
-        paged_products = paginator.get_page(page)
-        product_count = products.count()
-
     else:
         products = Product.objects.all().filter(is_available=True)
-        paginator = Paginator(products, 3)
-        page = request.GET.get("page")
-        paged_products = paginator.get_page(page)
-        product_count = products.count()
+
+    # Price Filter
+    min_price = request.GET.get("min_price")
+    max_price = request.GET.get("max_price")
+
+    if min_price and min_price.isdigit():
+        products = products.filter(price__gte=int(min_price))
+
+    if max_price and max_price.isdigit():
+        products = products.filter(price__lte=int(max_price))
+
+    # Sorting
+    sort_by = request.GET.get("sort", "")
+
+    if sort_by == "price_low":
+        products = products.order_by("price")
+    elif sort_by == "price_high":
+        products = products.order_by("-price")
+    elif sort_by == "newest":
+        products = products.order_by("-created_at")
+    elif sort_by == "oldest":
+        products = products.order_by("created_at")
+    else:
+        products = products.order_by("-created_at")  # Default sorting
+
+    product_count = products.count()
+
+    # Pagination
+    paginator = Paginator(products, 6)
+    page = request.GET.get("page")
+    paged_products = paginator.get_page(page)
 
     context = {
         "products": paged_products,
         "product_count": product_count,
         "categories": categories,
+        "min_price": min_price or "",
+        "max_price": max_price or "",
+        "sort_by": sort_by,
     }
     return render(request, "store/store.html", context)
 

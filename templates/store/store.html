@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-<!-- ========================= SECTION PAGETOP ========================= -->
+
 <section class="section-pagetop bg">
 <div class="container">
 	{% if 'search' in request.path %}
@@ -11,11 +11,11 @@
 		<h2 class="title-page">Our Store</h2>
 	{% endif %}
 	
-</div> <!-- container //  -->
+</div>
 </section>
-<!-- ========================= SECTION INTRO END// ========================= -->
 
-<!-- ========================= SECTION CONTENT ========================= -->
+
+
 <section class="section-content padding-y">
 <div class="container">
 
@@ -39,9 +39,9 @@
                     {% endfor %}
 				</ul>
 
-			</div> <!-- card-body.// -->
+			</div> 
 		</div>
-	</article> <!-- filter-group  .// -->
+	</article> 
 	<article class="filter-group">
 		<header class="card-header">
 			<a href="#" data-toggle="collapse" data-target="#collapse_3" aria-expanded="true" class="">
@@ -51,48 +51,67 @@
 		</header>
 		<div class="filter-content collapse show" id="collapse_3" style="">
 			<div class="card-body">
-				
-				<div class="form-row">
-				<div class="form-group col-md-6">
-				  <label>Min</label>
-				  <!-- <input class="form-control" placeholder="$0" type="number"> -->
-				  	<select class="mr-2 form-control">
-						<option value="0">$0</option>
-						<option value="50">$50</option>
-						<option value="100">$100</option>
-						<option value="150">$150</option>
-						<option value="200">$200</option>
-						<option value="500">$500</option>
-						<option value="1000">$1000</option>
-					</select>
-				</div>
-				<div class="form-group text-right col-md-6">
-				  <label>Max</label>
-				  	<select class="mr-2 form-control">
-						<option value="50">$50</option>
-						<option value="100">$100</option>
-						<option value="150">$150</option>
-						<option value="200">$200</option>
-						<option value="500">$500</option>
-						<option value="1000">$1000</option>
-						<option value="2000">$2000+</option>
-					</select>
-				</div>
-				</div> <!-- form-row.// -->
-				<button class="btn btn-block btn-primary">Apply</button>
-			</div><!-- card-body.// -->
+				<form method="get" id="priceFilterForm">
+					<input type="hidden" name="sort" value="{{ sort_by }}">
+					<div class="form-row">
+						<div class="form-group col-md-6">
+							<label>Min</label>
+							<select class="mr-2 form-control" name="min_price" id="minPrice">
+								<option value="">Any</option>
+								<option value="0" {% if min_price == '0' %}selected{% endif %}>Rs 0</option>
+								<option value="50" {% if min_price == '50' %}selected{% endif %}>Rs 50</option>
+								<option value="100" {% if min_price == '100' %}selected{% endif %}>Rs 100</option>
+								<option value="200" {% if min_price == '200' %}selected{% endif %}>Rs 200</option>
+								<option value="500" {% if min_price == '500' %}selected{% endif %}>Rs 500</option>
+								<option value="1000" {% if min_price == '1000' %}selected{% endif %}>Rs 1000</option>
+								<option value="2000" {% if min_price == '2000' %}selected{% endif %}>Rs 2000</option>
+							</select>
+						</div>
+						<div class="form-group text-right col-md-6">
+							<label>Max</label>
+							<select class="mr-2 form-control" name="max_price" id="maxPrice">
+								<option value="">Any</option>
+								<option value="100" {% if max_price == '100' %}selected{% endif %}>Rs 100</option>
+								<option value="200" {% if max_price == '200' %}selected{% endif %}>Rs 200</option>
+								<option value="500" {% if max_price == '500' %}selected{% endif %}>Rs 500</option>
+								<option value="1000" {% if max_price == '1000' %}selected{% endif %}>Rs 1000</option>
+								<option value="2000" {% if max_price == '2000' %}selected{% endif %}>Rs 2000</option>
+								<option value="5000" {% if max_price == '5000' %}selected{% endif %}>Rs 5000</option>
+								<option value="10000" {% if max_price == '10000' %}selected{% endif %}>Rs 10000+</option>
+							</select>
+						</div>
+					</div>
+					<button type="submit" class="btn btn-block btn-dark">Apply Filter</button>
+					{% if min_price or max_price %}
+					<a href="{% url 'store' %}" class="btn btn-block btn-outline-secondary mt-2">Clear Filter</a>
+					{% endif %}
+				</form>
+			</div>
 		</div>
-	</article> <!-- filter-group .// -->
+	</article> 
 	
-</div> <!-- card.// -->
+</div>
 
-	</aside> <!-- col.// -->
+	</aside> 
 	<main class="col-md-9">
 
 <header class="border-bottom mb-4 pb-3">
 		<div class="form-inline">
 			<span class="mr-md-auto"><b>{{ product_count }}</b> Items found </span>
-			
+			<div class="form-group">
+				<label class="mr-2">Sort by:</label>
+				<form method="get" id="sortForm" class="d-inline">
+					<input type="hidden" name="min_price" value="{{ min_price }}">
+					<input type="hidden" name="max_price" value="{{ max_price }}">
+					<select name="sort" class="form-control" onchange="this.form.submit()" style="min-width: 200px;">
+						<option value="" {% if not sort_by %}selected{% endif %}>Default</option>
+						<option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+						<option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+						<option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+						<option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+					</select>
+				</form>
+			</div>
 		</div>
 </header><!-- sect-heading -->
 
@@ -105,14 +124,14 @@
 				
 				<a href="{{ product.get_url }}"><img src="{{ product.image.url }}"></a>
 				
-			</div> <!-- img-wrap.// -->
+			</div> 
 			<figcaption class="info-wrap">
 				<div class="fix-height">
 					<a href="{{ product.get_url }}" class="title">{{ product.product_name }}</a>
 					<div class="price-wrap mt-2">
 						<span class="price">Rs {{ product.price }}</span>
 						
-					</div> <!-- price-wrap.// -->
+					</div> 
 				</div>
 				{% if product.stock <= 0 %}
 				      <a href="#" class="btn btn-block btn-danger">Out of Stock</a>
@@ -123,7 +142,7 @@
 				{% endif %}
 			</figcaption>
 		</figure>
-	</div> <!-- col.// -->
+	</div> 
 
 	
 
@@ -133,14 +152,14 @@
 		<h3>No Items Found</h3>
 	</div>
 	{% endif %}
-</div> <!-- row end.// -->
+</div> 
 
 
 <nav class="mt-4" aria-label="Page navigation sample">
 	{% if products.has_other_pages %}
   <ul class="pagination">
 	    {% if products.has_previous%}
-    <li class="page-item"><a class="page-link" href="?page={{ products.previous_page_number }}">Previous</a></li>
+    <li class="page-item"><a class="page-link" href="?page={{ products.previous_page_number }}&min_price={{ min_price }}&max_price={{ max_price }}&sort={{ sort_by }}">Previous</a></li>
 	    {% else %}
     <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
         {% endif %}
@@ -149,12 +168,12 @@
 		   {% if products.number == i %}
     <li class="page-item active"><a class="page-link" href="#">{{i}}</a></li>
 	       {% else %}
-    <li class="page-item"><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+    <li class="page-item"><a class="page-link" href="?page={{i}}&min_price={{ min_price }}&max_price={{ max_price }}&sort={{ sort_by }}">{{i}}</a></li>
 	       {% endif %}
 		{% endfor %}
 
 		{% if products.has_next %}
-    <li class="page-item"><a class="page-link" href="?page={{products.next_page_number}}">Next</a></li>
+    <li class="page-item"><a class="page-link" href="?page={{products.next_page_number}}&min_price={{ min_price }}&max_price={{ max_price }}&sort={{ sort_by }}">Next</a></li>
         {% else %}
 	<li class="page-item disabled"><a class="page-link" href="#">Next</a></li>
 	    {% endif %}
@@ -163,13 +182,13 @@
     {% endif %}
 </nav>
 
-	</main> <!-- col.// -->
+	</main> 
 
 </div>
 
-</div> <!-- container .//  -->
+</div> 
 </section>
-<!-- ========================= SECTION CONTENT END// ========================= -->
+
 
 
 {% endblock %}

@@ -18,17 +18,18 @@ from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import EmailMessage
 
 
-# Create your views here.
 def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
         if form.is_valid():
+            # ... (your existing user creation logic) ...
             first_name = form.cleaned_data["first_name"]
             last_name = form.cleaned_data["last_name"]
             email = form.cleaned_data["email"]
             phone = form.cleaned_data["phone"]
             password = form.cleaned_data["password"]
             username = email.split("@")[0]
+
             user = Account.objects.create_user(
                 first_name=first_name,
                 last_name=last_name,
@@ -39,7 +40,7 @@ def register(request):
             user.phone = phone
             user.save()
 
-            # USER ACTIVATION
+            # USER ACTIVATION EMAIL LOGIC
             current_site = get_current_site(request)
             mail_subject = "Please activate your account"
             message = render_to_string(
@@ -54,10 +55,26 @@ def register(request):
             to_email = email
             send_email = EmailMessage(mail_subject, message, to=[to_email])
             send_email.send()
-            # messages.success(request, "Registration successful")
+
+            # This triggers the GREEN alert on the login page
+            messages.success(
+                request, "Registration successful! Verification email sent."
+            )
             return redirect("/accounts/login/?command=verification&email=" + email)
+
+        # --- START OF SPECIFIC CHANGE ---
+        else:
+            # If form is NOT valid, we explicitly pass the 'form' (with errors)
+            # back to the template. This triggers the RED alert box.
+            context = {
+                "form": form,
+            }
+            return render(request, "accounts/register.html", context)
+        # --- END OF SPECIFIC CHANGE ---
+
     else:
         form = RegistrationForm()
+
     context = {
         "form": form,
     }

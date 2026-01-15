@@ -4,7 +4,7 @@
 <section class="section-content padding-y bg">
 <div class="container">
 
-<!-- ============================ COMPONENT 1 ================================= -->
+
 {% if not cart_items%}
 <h3 class="text-center text-danger">Your cart is empty</h3>
 <br>
@@ -38,7 +38,7 @@
 		</figure>
 	</td>
 	<td> 
-		<!-- col.// -->
+		
 					<div class="col"> 
 						<div class="input-group input-spinner">
 							<div class="input-group-prepend">
@@ -48,14 +48,14 @@
 							<div class="input-group-append">
 							<a href="{% url 'add_cart' cart_item.product.id %}" class="btn btn-light" type="button" id="button-plus"> <i class="fa fa-plus"></i> </a>
 							</div>
-						</div> <!-- input-group.// -->
-					</div> <!-- col.// -->
+						</div> 
+					</div> 
 	</td>
 	<td> 
 		<div class="price-wrap"> 
 			<var class="price">Rs {{ cart_item.sub_total }}</var> 
 			<small class="text-muted">Nrs  {{ cart_item.product.price }} each</small> 
-		</div> <!-- price-wrap .// -->
+		</div> 
 	</td>
 	<td class="text-right"> 
 	<a href="{% url 'remove_cart_item' cart_item.product.id %}" 
@@ -70,9 +70,9 @@
 
 </tbody>
 </table>
-</div> <!-- card.// -->
+</div> 
 
-	</aside> <!-- col.// -->
+	</aside> 
 	<aside class="col-lg-3">
 
 		<div class="card">
@@ -95,15 +95,15 @@
 			</p>
 			<a href="{% url 'checkout' %}" class="btn btn-dark btn-block"> Checkout </a>
 			<a href="{% url 'store' %}" class="btn btn-light btn-block">Continue Shopping</a>
-		</div> <!-- card-body.// -->
-		</div> <!-- card.// -->
+		</div> 
+		</div> 
 
-</aside> <!-- col.// -->
+</aside> 
 
 
-</div> <!-- row.// -->
-<!-- ============================ COMPONENT 1 END .// ================================= -->
+</div> 
+
 {% endif %}
-</div> <!-- container .//  -->
+</div> 
 </section>
 {% endblock %}

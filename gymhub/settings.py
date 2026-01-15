@@ -32,6 +32,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -43,6 +44,7 @@ INSTALLED_APPS = [
     "store",
     "carts",
     "orders",
+    "django_extensions",
 ]
 
 MIDDLEWARE = [
@@ -53,14 +55,17 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_session_timeout.middleware.SessionTimeoutMiddleware",
 ]
-
+SESSION_EXPIRE_SECONDS = 3600  # 1 hour
+SESSION_EXPIRE_AFTER_LAST_ACTIVITY = True
+SESSION_TIMEOUT_REDIRECT = "accounts/login"
 ROOT_URLCONF = "gymhub.urls"
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": ["templates"],
+        "DIRS": ["templates", "accounts/templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -124,12 +129,22 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "static"
-STATICFILES_DIRS = [
-    "gymhub/static",
-]
+# 📂 settings.py (Final Fix using gymhub project name)
 
+# 1. Base URL
+STATIC_URL = "static/"
+
+# 2. Directory for 'collectstatic' (MUST be separate from source folders)
+# We will use 'staticfiles_collected' instead of 'static' to avoid the conflict.
+STATIC_ROOT = BASE_DIR / "staticfiles_collected"
+
+# 3. Directories where Django should look for static files (your source folders)
+STATICFILES_DIRS = [
+    # CRITICAL: This points to the 'static' folder right next to manage.py
+    BASE_DIR / "static",
+    # Added for Chart.js and other gymhub-specific static files
+    BASE_DIR / "gymhub" / "static",
+]
 Media_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -145,3 +160,90 @@ EMAIL_PORT = config("EMAIL_PORT", cast=int)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = config("EMAIL_USE_TLS", cast=bool)
+
+JAZZMIN_SETTINGS = {
+    # Site branding
+    "site_title": "GymHub Admin",
+    "site_header": "Ecommerce",
+    "site_logo": "images/logo.png",
+    "login_logo": "images/logo.png",
+    "site_logo_classes": "img-circle",
+    "site_icon": "images/favicon.png",
+    "welcome_sign": "Welcome to GymHub Admin Dashboard",
+    # Copyright on the footer
+    "copyright": "GymHub Ecommerce",
+    # Login page customization
+    "login_logo_dark": None,
+    # CSS classes for the logo
+    "logo_classes": "brand-image img-circle elevation-3",
+    # Links to put along the top menu
+    "topmenu_links": [
+        {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"name": "Visit Site", "url": "/", "new_window": True},
+    ],
+    # Whether to display the side menu
+    "show_sidebar": True,
+    # Whether to aut expand the menu
+    "navigation_expanded": True,
+    # Custom icons for side menu apps/models
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "accounts.Account": "fas fa-user-circle",
+        "accounts.UserProfile": "fas fa-id-card",
+        "store.Product": "fas fa-box",
+        "category.Category": "fas fa-tags",
+        "orders.Order": "fas fa-shopping-cart",
+        "orders.Payment": "fas fa-credit-card",
+        "carts.Cart": "fas fa-shopping-basket",
+    },
+    # Icons that are used when one is not manually specified
+    "default_icon_parents": "fas fa-chevron-circle-right",
+    "default_icon_children": "fas fa-circle",
+    # Use modals instead of popups
+    "related_modal_active": False,
+    # UI Tweaks
+    "custom_css": "css/admin-dashboard.css",
+    "custom_js": None,
+    "use_google_fonts_cdn": True,
+    "show_ui_builder": False,
+    # Change theme
+    "changeform_format": "horizontal_tabs",
+    "changeform_format_overrides": {
+        "auth.user": "collapsible",
+        "auth.group": "vertical_tabs",
+    },
+}
+
+# Jazzmin UI Tweaks
+JAZZMIN_UI_TWEAKS = {
+    "navbar_small_text": False,
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+    "brand_colour": "navbar-dark",
+    "accent": "accent-primary",
+    "navbar": "navbar-dark navbar-primary",
+    "no_navbar_border": False,
+    "navbar_fixed": True,
+    "layout_boxed": False,
+    "footer_fixed": False,
+    "sidebar_fixed": True,
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_flat_style": True,
+    "theme": "default",
+    "dark_mode_theme": None,
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
+}
