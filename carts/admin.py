@@ -1,14 +1,10 @@
-# 📂 carts/admin.py
-
 from django.contrib import admin
 from .models import Cart, CartItem
-
-# VITAL: Import the custom Admin Site instance from the accounts app!
 from accounts.admin import admin_site
 
 
 # Register your models here.
-class CartItemAdmin(admin.ModelAdmin):  # Renamed CartAdmin to CartItemAdmin for clarity
+class CartItemAdmin(admin.ModelAdmin):
     list_display = (
         "product",
         "cart",
@@ -17,9 +13,5 @@ class CartItemAdmin(admin.ModelAdmin):  # Renamed CartAdmin to CartItemAdmin for
     )
 
 
-# 🛑 CRITICAL CHANGE: Register your models with the custom site!
-# Old: admin.site.register(Cart)
-# Old: admin.site.register(CartItem, CartAdmin)
-
-admin_site.register(Cart)  # <-- CHANGED!
-admin_site.register(CartItem, CartItemAdmin)  # <-- CHANGED!
+admin_site.register(Cart)
+admin_site.register(CartItem, CartItemAdmin)

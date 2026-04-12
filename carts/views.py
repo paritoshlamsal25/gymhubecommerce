@@ -3,6 +3,7 @@ from store.models import Product
 from .models import Cart, CartItem
 from django.core.exceptions import ObjectDoesNotExist
 from django.contrib.auth.decorators import login_required
+from orders.forms import OrderForm
 
 
 # Create your views here.
@@ -128,12 +129,35 @@ def checkout(request, total=0, quantity=0, tax=0, grand_total=0, cart_items=None
     except ObjectDoesNotExist:
         pass
 
+    initial_data = {
+        "first_name": request.user.first_name,
+        "last_name": request.user.last_name,
+        "email": request.user.email,
+        "phone": getattr(request.user, "phone", ""),
+    }
+    try:
+        profile = request.user.userprofile
+        initial_data.update(
+            {
+                "address_line_1": profile.address_line_1,
+                "address_line_2": profile.address_line_2,
+                "city": profile.city,
+                "state": profile.state,
+                "country": profile.country,
+            }
+        )
+    except Exception:
+        pass
+
+    form = OrderForm(initial=initial_data)
+
     context = {
         "total": total,
         "quantity": quantity,
         "cart_items": cart_items,
         "tax": tax,
         "grand_total": grand_total,
+        "form": form,
     }
 
     return render(request, "store/checkout.html", context)

@@ -22,7 +22,14 @@
 			 <input type="email" class="form-control" placeholder="Email Address" name="email">
           </div> 
           <div class="form-group">
-			<input type="password" class="form-control" placeholder="Password" name="password">
+      <div class="input-group">
+        <input type="password" id="loginPassword" class="form-control" placeholder="Password" name="password">
+        <div class="input-group-append">
+          <button type="button" class="btn btn-outline-secondary" id="toggleLoginPassword" aria-label="Show password" aria-pressed="false">
+            <i class="fas fa-eye" id="toggleLoginPasswordIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
           </div> 
           
           <div class="form-group">
@@ -40,6 +47,27 @@
      <br><br>
 
 {% endif %}
+
+<script>
+  (function () {
+    var passwordInput = document.getElementById('loginPassword');
+    var toggleButton = document.getElementById('toggleLoginPassword');
+    var toggleIcon = document.getElementById('toggleLoginPasswordIcon');
+
+    if (!passwordInput || !toggleButton || !toggleIcon) {
+      return;
+    }
+
+    toggleButton.addEventListener('click', function () {
+      var isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      toggleIcon.classList.toggle('fa-eye', !isHidden);
+      toggleIcon.classList.toggle('fa-eye-slash', isHidden);
+      toggleButton.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+      toggleButton.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+  })();
+</script>
 
 </section>
 

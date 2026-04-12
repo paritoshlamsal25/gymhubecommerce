@@ -1,5 +1,3 @@
-# 📂 accounts/admin.py (FINAL VERSION)
-
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.db.models import Count, Sum, Q
@@ -12,9 +10,6 @@ from datetime import datetime, timedelta
 import json
 
 
-# ----------------------------------------------------
-# 1. DEFINE THE CUSTOM ADMIN SITE (The Chart Logic)
-# ----------------------------------------------------
 class MyAdminSite(admin.AdminSite):
     index_title = "Analytics Dashboard"
 
@@ -118,15 +113,9 @@ class MyAdminSite(admin.AdminSite):
         return super().index(request, context)
 
 
-# ----------------------------------------------------
-# 2. INSTANTIATE THE CUSTOM SITE
-# ----------------------------------------------------
 admin_site = MyAdminSite(name="mycustomadmin")
 
 
-# ----------------------------------------------------
-# 3. ACCOUNT ADMIN CLASS (Fixed for fields & AbstractBaseUser)
-# ----------------------------------------------------
 class AccountAdmin(UserAdmin):
     list_display = (
         "email",
@@ -136,7 +125,7 @@ class AccountAdmin(UserAdmin):
         "last_login",
         "date_joined",
         "is_active",
-        "is_superadmin",  # Use your field name
+        "is_superadmin",
     )
     list_display_links = (
         "email",
@@ -149,12 +138,10 @@ class AccountAdmin(UserAdmin):
     )
     ordering = ("-date_joined",)
 
-    # FIXES FOR ERRORS E019, E116: Clearing inherited settings from UserAdmin
     filter_horizontal = ()
-    # Must use your model's fields
+
     list_filter = ("is_active", "is_staff", "is_admin", "is_superadmin")
 
-    # CRITICAL FIX: Explicitly define fieldsets, using your model's field names
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         ("Personal info", {"fields": ("first_name", "last_name", "username", "phone")}),
@@ -165,7 +152,7 @@ class AccountAdmin(UserAdmin):
                     "is_active",
                     "is_admin",
                     "is_staff",
-                    "is_superadmin",  # Use your field name
+                    "is_superadmin",
                 )
             },
         ),
@@ -173,9 +160,6 @@ class AccountAdmin(UserAdmin):
     )
 
 
-# ----------------------------------------------------
-# 4. USER PROFILE ADMIN CLASS
-# ----------------------------------------------------
 class UserProfileAdmin(admin.ModelAdmin):
     def thumbnail(self, object):
         if object.profile_picture:
@@ -189,8 +173,5 @@ class UserProfileAdmin(admin.ModelAdmin):
     list_display = ("thumbnail", "user", "city", "state", "country")
 
 
-# ----------------------------------------------------
-# 5. RE-REGISTER MODELS (Using the custom admin_site)
-# ----------------------------------------------------
 admin_site.register(Account, AccountAdmin)
 admin_site.register(UserProfile, UserProfileAdmin)

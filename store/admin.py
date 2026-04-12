@@ -1,15 +1,10 @@
-# 📂 store/admin.py (Finalized Code)
-
 from django.contrib import admin
 from django.utils.html import format_html
 from django.db.models import Count
 from .models import Product
 
-# VITAL: Import the custom Admin Site instance from the accounts app!
-from accounts.admin import admin_site
 
-# Assuming you have a Category model in the store app as well
-# from .models import Category
+from accounts.admin import admin_site
 
 
 class ProductAdmin(admin.ModelAdmin):
@@ -36,10 +31,4 @@ class ProductAdmin(admin.ModelAdmin):
     image_thumbnail.short_description = "Image"
 
 
-# 🛑 CRITICAL CHANGE: Register your models with the custom site!
-# Old: admin.site.register(Product, ProductAdmin)
-
-admin_site.register(Product, ProductAdmin)  # <-- CHANGED!
-
-# If you have other models in the 'store' app, register them here too:
-# admin_site.register(Category)
+admin_site.register(Product, ProductAdmin)

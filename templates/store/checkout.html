@@ -11,54 +11,91 @@
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title mb-4">Billing Address</h4>
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger" role="alert">
+                                {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
                             <div class="form-row">
                                 <div class="col form-group">
                                     <label>First Name</label>
-                                    <input type="text" name="first_name" class="form-control" required>
+                                    {{ form.first_name }}
+                                    {% for error in form.first_name.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                                 <div class="col form-group">
                                     <label>Last Name</label>
-                                    <input type="text" name="last_name" class="form-control" required>
+                                    {{ form.last_name }}
+                                    {% for error in form.last_name.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="col form-group">
                                     <label>Email</label>
-                                    <input type="email" name="email" class="form-control" required>
+                                    {{ form.email }}
+                                    {% for error in form.email.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                                 <div class="col form-group">
                                     <label>Phone Number</label>
-                                    <input type="tel" name="phone" class="form-control" required>
+                                    {{ form.phone }}
+                                    {% for error in form.phone.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="col form-group">
                                     <label>Address Line 1</label>
-                                    <input type="text" name="address_line_1" class="form-control" required>
+                                    {{ form.address_line_1 }}
+                                    {% for error in form.address_line_1.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                                 <div class="col form-group">
                                     <label>Address Line 2</label>
-                                    <input type="text" name="address_line_2" class="form-control">
+                                    {{ form.address_line_2 }}
+                                    {% for error in form.address_line_2.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="col form-group">
                                     <label>City</label>
-                                    <input type="text" name="city" class="form-control" required>
+                                    {{ form.city }}
+                                    {% for error in form.city.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                                 <div class="col form-group">
                                     <label>State</label>
-                                    <input type="text" name="state" class="form-control" required>
+                                    {{ form.state }}
+                                    {% for error in form.state.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                                 <div class="col form-group">
                                     <label>Country</label>
-                                    <input type="text" name="country" class="form-control" required>
+                                    {{ form.country }}
+                                    {% for error in form.country.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="col form-group">
                                     <label>Order Note</label>
-                                    <textarea name="order_note" rows="2" class="form-control"></textarea>
+                                    {{ form.order_note }}
+                                    {% for error in form.order_note.errors %}
+                                    <small class="text-danger d-block mt-1">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
                         </div>

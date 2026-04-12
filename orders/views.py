@@ -98,6 +98,15 @@ def place_order(request, total=0, quantity=0, tax=0, grand_total=0):
                 "product_code": product_code,
             }
             return render(request, "orders/payments.html", context)
+        context = {
+            "form": form,
+            "cart_items": cart_items,
+            "total": total,
+            "tax": tax,
+            "grand_total": grand_total,
+            "quantity": quantity,
+        }
+        return render(request, "store/checkout.html", context)
     else:
         return redirect("checkout")
 
