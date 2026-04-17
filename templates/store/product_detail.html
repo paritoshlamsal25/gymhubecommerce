@@ -3,6 +3,37 @@
 
 {% block content %}
 
+<style>
+	.rating-stars {
+		position: relative;
+		display: inline-block;
+		line-height: 1;
+		font-size: 14px;
+	}
+	.rating-stars .stars-empty {
+		color: #cfd4da;
+	}
+	.rating-stars .stars-fill {
+		color: #f2b01e;
+		position: absolute;
+		left: 0;
+		top: 0;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.rating-stars .stars-0 { width: 0%; }
+	.rating-stars .stars-10 { width: 10%; }
+	.rating-stars .stars-20 { width: 20%; }
+	.rating-stars .stars-30 { width: 30%; }
+	.rating-stars .stars-40 { width: 40%; }
+	.rating-stars .stars-50 { width: 50%; }
+	.rating-stars .stars-60 { width: 60%; }
+	.rating-stars .stars-70 { width: 70%; }
+	.rating-stars .stars-80 { width: 80%; }
+	.rating-stars .stars-90 { width: 90%; }
+	.rating-stars .stars-100 { width: 100%; }
+</style>
+
 <section class="section-content padding-y bg">
 <div class="container">
 
@@ -24,6 +55,17 @@
 
 <div class="mb-3"> 
 	<var class="price h4"> Rs {{ single_product.price }}</var> 
+	<div class="d-block mt-1">
+		<span class="rating-stars" title="{{ product_rating }}/5.0">
+			<span class="stars-empty">
+				<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+			</span>
+			<span class="stars-fill stars-{{ product_rating_bucket }}">
+				<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+			</span>
+		</span>
+		<small class="text-muted">{{ product_rating }}/5.0</small>
+	</div>
 </div> 
 
 <p>{{ single_product.description }}</p>
@@ -51,6 +93,40 @@
 		</main> 
 	</div> 
 </div>
+
+{% if recommended_products %}
+<div class="card mt-4">
+	<div class="card-body">
+		<h5 class="card-title">Recommended for you</h5>
+		<div class="row">
+			{% for rec in recommended_products %}
+			<div class="col-md-3 col-sm-6 mb-3">
+				<div class="card h-100">
+					<a href="{{ rec.product.get_url }}">
+						<img src="{{ rec.product.image.url }}" class="card-img-top" alt="{{ rec.product.product_name }}">
+					</a>
+					<div class="card-body p-2">
+						<a href="{{ rec.product.get_url }}" class="d-block">{{ rec.product.product_name }}</a>
+						<div class="d-block mt-1">
+							<span class="rating-stars" title="{{ rec.rating }}/5.0">
+								<span class="stars-empty">
+									<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+								</span>
+								<span class="stars-fill stars-{{ rec.rating_bucket }}">
+									<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+								</span>
+							</span>
+							<small class="text-muted">{{ rec.rating }}/5.0</small>
+						</div>
+						<small class="text-muted d-block">Price: Rs {{ rec.product.price }}</small>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+{% endif %}
 
 
 

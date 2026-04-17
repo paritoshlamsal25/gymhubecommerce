@@ -12,8 +12,37 @@
 {% block content %}
 <div class="analytics-dashboard">
     <div class="dashboard-header">
-        <h1>📊 Analytics Dashboard</h1>
-        <p style="color: #666; margin: 0;">Comprehensive overview of your gym commerce platform</p>
+        <div class="header-content">
+            <div>
+                <h1>Analytics Dashboard</h1>
+            </div>
+            {% if is_date_filtered %}
+            <span class="range-badge">Date Filter Active</span>
+            {% else %}
+            <span class="range-badge muted">All Time Data</span>
+            {% endif %}
+        </div>
+
+        <div class="date-filter-panel">
+            <form method="get" class="date-filter-form">
+                <div class="date-field">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" id="start_date" name="start_date" value="{{ start_date_value }}">
+                </div>
+                <div class="date-field">
+                    <label for="end_date">End Date</label>
+                    <input type="date" id="end_date" name="end_date" value="{{ end_date_value }}">
+                </div>
+                <div class="date-actions">
+                    <button type="submit" class="btn-filter">Apply Filter</button>
+                    <a href="." class="btn-reset">Reset</a>
+                </div>
+            </form>
+            <p class="date-filter-note">
+                <span class="note-label">Showing:</span>
+                <strong>{{ filter_range_label }}</strong>
+            </p>
+        </div>
     </div>
     
     <!-- Statistics Cards -->
@@ -44,7 +73,7 @@
         </div>
         
         <div class="stat-card">
-            <div class="stat-label">New Users (Month)</div>
+            <div class="stat-label">{{ new_users_label }}</div>
             <div class="stat-value">{{ new_users_this_month }}</div>
         </div>
     </div>
@@ -55,7 +84,7 @@
         <div class="chart-card">
             <div class="chart-header">
                 <h3 class="chart-title">Product Distribution by Category</h3>
-                <p class="chart-subtitle">{{ total_categories }} categories | {{ total_products }} total products</p>
+                <p class="chart-subtitle">{{ total_categories }} categories | {{ total_products }} total products{% if is_date_filtered %} | {{ filter_range_label }}{% endif %}</p>
             </div>
             <div class="chart-container">
                 <canvas id="categoryChart"></canvas>
@@ -76,8 +105,8 @@
         <!-- Monthly Orders -->
         <div class="chart-card">
             <div class="chart-header">
-                <h3 class="chart-title">Orders Trend (Last 6 Months)</h3>
-                <p class="chart-subtitle">Monthly order volume</p>
+                <h3 class="chart-title">{% if is_date_filtered %}Orders Trend{% else %}Orders Trend (Last 6 Months){% endif %}</h3>
+                <p class="chart-subtitle">{{ orders_subtitle }}</p>
             </div>
             <div class="chart-container">
                 <canvas id="ordersChart"></canvas>
@@ -99,7 +128,7 @@
         <div class="chart-card full-width">
             <div class="chart-header">
                 <h3 class="chart-title">Top 5 Selling Products</h3>
-                <p class="chart-subtitle">Based on total quantity ordered</p>
+                <p class="chart-subtitle">Based on total quantity ordered{% if is_date_filtered %} in selected range{% endif %}</p>
             </div>
             <div class="chart-container">
                 <canvas id="topProductsChart"></canvas>
