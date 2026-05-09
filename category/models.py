@@ -2,7 +2,7 @@ from django.db import models
 from django.urls import reverse
 
 
-# Create your models here.
+# Yaha models banaune thau ho.
 class Category(models.Model):
     category_name = models.CharField(max_length=50, unique=True)
     slug = models.SlugField(max_length=50, unique=True)

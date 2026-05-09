@@ -18,17 +18,17 @@ class RegistrationForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(RegistrationForm, self).__init__(*args, **kwargs)
-        # Setting placeholders for all fields
+        # Sabai fields ma placeholder set gardai
         self.fields["first_name"].widget.attrs["placeholder"] = "Enter First Name"
         self.fields["last_name"].widget.attrs["placeholder"] = "Enter Last Name"
         self.fields["phone"].widget.attrs["placeholder"] = "Enter Phone Number"
         self.fields["email"].widget.attrs["placeholder"] = "Enter Email Address"
 
-        # Apply Bootstrap class to EVERY field including confirm_password
+        # confirm_password samet sabai field ma Bootstrap class halne
         for field in self.fields:
             self.fields[field].widget.attrs["class"] = "form-control"
 
-    # VALIDATION RULES
+    # Validation ka niyam haru
     def clean_first_name(self):
         name = self.cleaned_data.get("first_name")
         if not name.isalpha():
@@ -41,7 +41,7 @@ class RegistrationForm(forms.ModelForm):
             raise ValidationError("Last name should contain only letters.")
         return name
 
-    # Add this inside your RegistrationForm class in forms.py
+    # Yo clean_email method RegistrationForm vitra ho
     def clean_email(self):
         email = self.cleaned_data.get(
             "email"
@@ -57,21 +57,21 @@ class RegistrationForm(forms.ModelForm):
         if not phone.isdigit() or len(phone) != 10:
             raise ValidationError("Phone number must be exactly 10 digits.")
 
-        # Check if phone is already registered
+        # Phone pahilai register cha ki chaina check
         if Account.objects.filter(phone=phone).exists():
             raise ValidationError(
                 "This phone number is already linked to another GymHub account."
             )
         return phone
 
-    # ... (existing clean_first_name, clean_phone, etc.)
+    # ... (aru clean methods pahilai jastai chan)
 
     def clean_password(self):
         password = self.cleaned_data.get("password")
         if len(password) < 8:
             raise ValidationError("Password must be at least 8 digits.")
 
-        # Check for 3 types: Uppercase, Lowercase, Number, or Special
+        # Password ma kamti ma 3 kisim character hunuparcha
         count = 0
         if re.search(r"[A-Z]", password):
             count += 1
@@ -93,10 +93,10 @@ class RegistrationForm(forms.ModelForm):
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
-        # ONLY check if they match if both passwords were actually entered
+        # Duitai password ayeko bela matra match check garne
         if password and confirm_password:
             if password != confirm_password:
-                # This error will now only show if the passwords are valid but different
+                # Password valid tara farak huda matra yo error dekhaune
                 raise ValidationError("Passwords do not match.")
 
 

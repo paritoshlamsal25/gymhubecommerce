@@ -3,7 +3,7 @@ from store.models import Product
 from accounts.models import Account
 
 
-# Create your models here.
+# Yaha models banaune thau ho.
 class Cart(models.Model):
     cart_id = models.CharField(max_length=50, blank=True)
     date_added = models.DateField(auto_now_add=True)

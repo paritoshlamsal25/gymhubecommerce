@@ -9,7 +9,7 @@ import requests
 from orders.models import Order, OrderProduct
 
 
-# Verification email
+# Verification email ko import
 from django.contrib.sites.shortcuts import get_current_site
 from django.template.loader import render_to_string
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
@@ -22,7 +22,7 @@ def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
         if form.is_valid():
-            # ... (your existing user creation logic) ...
+            # ... (user create garne existing logic yahi ho) ...
             first_name = form.cleaned_data["first_name"]
             last_name = form.cleaned_data["last_name"]
             email = form.cleaned_data["email"]
@@ -40,7 +40,7 @@ def register(request):
             user.phone = phone
             user.save()
 
-            # USER ACTIVATION EMAIL LOGIC
+            # User activation email ko logic
             current_site = get_current_site(request)
             mail_subject = "Please activate your account"
             message = render_to_string(
@@ -56,21 +56,21 @@ def register(request):
             send_email = EmailMessage(mail_subject, message, to=[to_email])
             send_email.send()
 
-            # This triggers the GREEN alert on the login page
+            # Yo le login page ma green alert dekhauncha
             messages.success(
                 request, "Registration successful! Verification email sent."
             )
             return redirect("/accounts/login/?command=verification&email=" + email)
 
-        # --- START OF SPECIFIC CHANGE ---
+        # --- Yaha specific change start ---
         else:
-            # If form is NOT valid, we explicitly pass the 'form' (with errors)
-            # back to the template. This triggers the RED alert box.
+            # Form valid nabhaye form (errors sahit) template ma pathaune
+            # Tesle template ma red alert box trigger garcha.
             context = {
                 "form": form,
             }
             return render(request, "accounts/register.html", context)
-        # --- END OF SPECIFIC CHANGE ---
+        # --- Yaha specific change end ---
 
     else:
         form = RegistrationForm()
@@ -89,37 +89,37 @@ def login(request):
         user = auth.authenticate(email=email, password=password)
 
         if user is not None:
-            # --- CART MERGING START ---
+            # --- Cart merge logic start ---
             try:
                 cart = Cart.objects.get(cart_id=_cart_id(request))
                 guest_cart_items = CartItem.objects.filter(cart=cart)
 
                 if guest_cart_items.exists():
                     for item in guest_cart_items:
-                        # Check if the logged-in user already has THIS specific product
+                        # Login user sanga yo product pahilai cha ki chaina check
                         user_cart_item = CartItem.objects.filter(
                             user=user, product=item.product
                         ).first()
 
                         if user_cart_item:
-                            # DUPLICATE FOUND: Merge them
+                            # Duplicate bhetiye quantity merge garne
                             user_cart_item.quantity += item.quantity
                             user_cart_item.save()
-                            item.delete()  # Delete the old guest item
+                            item.delete()  # Purano guest item delete garne
                         else:
-                            # NO DUPLICATE: Just assign the user
+                            # Duplicate nabhaye user assign matra garne
                             item.user = user
                             item.save()
             except:
                 pass
-            # --- CART MERGING END ---
+            # --- Cart merge logic end ---
 
             auth.login(request, user)
             messages.success(request, "You are logged in")
             url = request.META.get("HTTP_REFERER")
             try:
                 query = requests.utils.urlparse(url).query
-                # next=/cart/checkout
+                # Redirect path ko next parameter
                 params = dict(x.split("=") for x in query.split("&"))
                 if "next" in params:
                     nextPage = params["next"]
@@ -176,7 +176,7 @@ def forgetPassword(request):
         if Account.objects.filter(email=email).exists():
             user = Account.objects.get(email__exact=email)
 
-            # Reset Password Email
+            # Reset password email pathaune
             current_site = get_current_site(request)
             mail_subject = "Reset Your Password"
             message = render_to_string(
@@ -299,11 +299,11 @@ def change_password(request):
     return render(request, "accounts/change_password.html")
 
 
-def order_detail(request, order_id):  # Added order_id here
-    # 1. Fetch the specific order using the ID from the URL
+def order_detail(request, order_id):  # order_id yaha add gareko
+    # 1. URL bata ayo tyo specific order tanne
     order = get_object_or_404(Order, order_number=order_id)
 
-    # 2. Fetch the products associated with that order
+    # 2. Tyo order sanga jodiyeko products tanne
     ordered_products = OrderProduct.objects.filter(order=order)
 
     context = {

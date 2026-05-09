@@ -13,23 +13,23 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 from decouple import config
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Project vitra ko path yahi tarikale banaune: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
+# Quick-start development settings ho, production ko lagi thik chaina
+# Yo deployment checklist herna: https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
+# SECURITY WARNING: production secret key gupta rakhnu
 SECRET_KEY = config("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
+# SECURITY WARNING: production ma debug on nagarnu
 DEBUG = config("DEBUG", default=True, cast=bool)
 
 ALLOWED_HOSTS = []
 
 
-# Application definition
+# App haru ko definition
 
 INSTALLED_APPS = [
     "jazzmin",
@@ -84,7 +84,7 @@ WSGI_APPLICATION = "gymhub.wsgi.application"
 AUTH_USER_MODEL = "accounts.Account"
 
 
-# Database
+# Database settings
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
@@ -95,7 +95,7 @@ DATABASES = {
 }
 
 
-# Password validation
+# Password validation settings
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -114,7 +114,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# Internationalization settings
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
 LANGUAGE_CODE = "en-us"
@@ -126,23 +126,23 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
+# Static files (CSS, JavaScript, Images) settings
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-# 📂 settings.py (Final Fix using gymhub project name)
+# settings.py ma gymhub project name use gareko final fix
 
 # 1. Base URL
 STATIC_URL = "static/"
 
-# 2. Directory for 'collectstatic' (MUST be separate from source folders)
-# We will use 'staticfiles_collected' instead of 'static' to avoid the conflict.
+# 2. 'collectstatic' ko directory (source folders bhanda chuttai)
+# Conflict nabaos bhanera 'static' ko satta 'staticfiles_collected' use garne.
 STATIC_ROOT = BASE_DIR / "staticfiles_collected"
 
-# 3. Directories where Django should look for static files (your source folders)
+# 3. Django le static files khojne source directories
 STATICFILES_DIRS = [
-    # CRITICAL: This points to the 'static' folder right next to manage.py
+    # CRITICAL: yo path manage.py ko chheu ko 'static' folder tira jancha
     BASE_DIR / "static",
-    # Added for Chart.js and other gymhub-specific static files
+    # Chart.js ra gymhub-specific static files ko lagi thapeko
     BASE_DIR / "gymhub" / "static",
 ]
 Media_URL = "/media/"
@@ -154,7 +154,7 @@ MESSAGE_TAGS = {
     messages.ERROR: "danger",
     50: "critical",
 }
-# SMTP configuration
+# SMTP setting haru
 EMAIL_HOST = config("EMAIL_HOST")
 EMAIL_PORT = config("EMAIL_PORT", cast=int)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER")
@@ -162,7 +162,7 @@ EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = config("EMAIL_USE_TLS", cast=bool)
 
 JAZZMIN_SETTINGS = {
-    # Site branding
+    # Site ko branding
     "site_title": "GymHub Admin",
     "site_header": "Ecommerce",
     "site_logo": "images/logo.png",
@@ -170,22 +170,22 @@ JAZZMIN_SETTINGS = {
     "site_logo_classes": "img-circle",
     "site_icon": "images/favicon.png",
     "welcome_sign": "Welcome to GymHub Admin Dashboard",
-    # Copyright on the footer
+    # Footer ma copyright text
     "copyright": "GymHub Ecommerce",
-    # Login page customization
+    # Login page ko customization
     "login_logo_dark": None,
-    # CSS classes for the logo
+    # Logo ko CSS classes
     "logo_classes": "brand-image img-circle elevation-3",
-    # Links to put along the top menu
+    # Top menu ma dekhine links
     "topmenu_links": [
         {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
         {"name": "Visit Site", "url": "/", "new_window": True},
     ],
-    # Whether to display the side menu
+    # Side menu dekhaune ki nadekhaune
     "show_sidebar": True,
-    # Whether to aut expand the menu
+    # Menu auto-expand garne ki nagarne
     "navigation_expanded": True,
-    # Custom icons for side menu apps/models
+    # Side menu apps/models ko custom icons
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
@@ -198,17 +198,17 @@ JAZZMIN_SETTINGS = {
         "orders.Payment": "fas fa-credit-card",
         "carts.Cart": "fas fa-shopping-basket",
     },
-    # Icons that are used when one is not manually specified
+    # Manually icon nadida use hune default icons
     "default_icon_parents": "fas fa-chevron-circle-right",
     "default_icon_children": "fas fa-circle",
-    # Use modals instead of popups
+    # Popup ko satta modal use garne
     "related_modal_active": False,
-    # UI Tweaks
+    # UI tweaks
     "custom_css": "css/admin-dashboard.css",
     "custom_js": None,
     "use_google_fonts_cdn": True,
     "show_ui_builder": False,
-    # Change theme
+    # Theme change setting
     "changeform_format": "horizontal_tabs",
     "changeform_format_overrides": {
         "auth.user": "collapsible",
@@ -216,7 +216,7 @@ JAZZMIN_SETTINGS = {
     },
 }
 
-# Jazzmin UI Tweaks
+# Jazzmin UI tweaks
 JAZZMIN_UI_TWEAKS = {
     "navbar_small_text": False,
     "footer_small_text": False,

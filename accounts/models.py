@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 
 
-# Create your models here.
+# Yaha models banaune thau ho.
 class MyAccountManager(BaseUserManager):
     def create_user(self, first_name, last_name, username, email, password=None):
         if not email:
@@ -45,7 +45,7 @@ class Account(AbstractBaseUser):
     email = models.EmailField(max_length=100, unique=True)
     phone = models.CharField(max_length=50)
 
-    # required
+    # yo field haru required chan
     date_joined = models.DateTimeField(auto_now_add=True)
     last_login = models.DateTimeField(auto_now_add=True)
     is_admin = models.BooleanField(default=False)
@@ -69,8 +69,8 @@ class Account(AbstractBaseUser):
 
     def get_all_permissions(self, obj=None):
         """Returns a set of all permissions for the user (required by Admin)."""
-        # This method is what the Admin template calls. Returning an empty set is sufficient
-        # to stop the AttributeError if you don't need detailed permissions logic.
+        # Yo method admin template le call garcha. Khali set return garda pani pugcha
+        # Detail permission logic chaina bhane AttributeError rokna eti nai enough cha.
         return set()
 
 

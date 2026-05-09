@@ -1,4 +1,4 @@
-# 🌐 [your_project]/urls.py
+# [project]/urls.py
 
 """
 URL configuration for gymhub project.
@@ -11,11 +11,11 @@ from . import views
 from django.conf.urls.static import static
 from django.conf import settings
 
-# VITAL IMPORT: Import the custom site object from the accounts app
+# Important import: accounts app bata custom site object lyaune
 from accounts.admin import admin_site
 
 urlpatterns = [
-    # This path is now correctly linked to the imported custom admin site
+    # Yo path imported custom admin site sanga thik sanga jodiyeko cha
     path("securelogin/", admin_site.urls),
     path("", views.home, name="home"),
     path("store/", include("store.urls")),

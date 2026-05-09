@@ -3,7 +3,7 @@ from .models import Cart, CartItem
 from accounts.admin import admin_site
 
 
-# Register your models here.
+# Yaha models register garne thau ho.
 class CartItemAdmin(admin.ModelAdmin):
     list_display = (
         "product",

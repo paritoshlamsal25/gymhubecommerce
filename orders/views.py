@@ -28,14 +28,14 @@ def place_order(request, total=0, quantity=0, tax=0, grand_total=0):
         total += cart_item.product.price * cart_item.quantity
         quantity += cart_item.quantity
 
-    # Standard rounding for Database storage
+    # Database ma save garna standard rounding
     tax = round((13 * total) / 100, 2)
     grand_total = round(total + tax, 2)
 
     if request.method == "POST":
         form = OrderForm(request.POST)
         if form.is_valid():
-            # Store billing information
+            # Billing info save garne
             data = Order()
             data.user = current_user
             data.first_name = form.cleaned_data["first_name"]
@@ -53,7 +53,7 @@ def place_order(request, total=0, quantity=0, tax=0, grand_total=0):
             data.ip = request.META.get("REMOTE_ADDR")
             data.save()
 
-            # Generate order number
+            # Order number generate garne
             yr = int(datetime.date.today().strftime("%Y"))
             dt = int(datetime.date.today().strftime("%d"))
             mt = int(datetime.date.today().strftime("%m"))
@@ -65,23 +65,23 @@ def place_order(request, total=0, quantity=0, tax=0, grand_total=0):
                 user=current_user, is_ordered=False, order_number=order_number
             )
 
-            # --- ESEWA SIGNATURE LOGIC (STRICT V2) ---
+            # --- ESEWA signature logic (strict v2) ---
             secret_key = "8gBm/:&EnhH.1/q"
             product_code = "EPAYTEST"
 
-            # THE FIX: Force 1 decimal place to ensure Python and HTML match exactly
-            # e.g., 100.0 instead of 100
+            # FIX: Python ra HTML exactly milna 1 decimal place force garne
+            # jastai 100.0, 100 hoina
             str_total = "{:.1f}".format(total)
             str_tax = "{:.1f}".format(tax)
             str_grand_total = "{:.1f}".format(grand_total)
 
-            # Unique UUID for this specific attempt
+            # Yo attempt ko lagi unique UUID
             transaction_uuid = f"{order.order_number}-{uuid.uuid4().hex[:5]}"
 
-            # Construct message string: total_amount,transaction_uuid,product_code
+            # Message string banaune: total_amount,transaction_uuid,product_code
             data_to_sign = f"total_amount={str_grand_total},transaction_uuid={transaction_uuid},product_code={product_code}"
 
-            # Create HMAC-SHA256 signature
+            # HMAC-SHA256 signature banaune
             secret = bytes(secret_key, "utf-8")
             message = bytes(data_to_sign, "utf-8")
             hash_val = hmac.new(secret, message, hashlib.sha256).digest()
@@ -112,7 +112,7 @@ def place_order(request, total=0, quantity=0, tax=0, grand_total=0):
 
 
 def payment_success(request):
-    # eSewa returns results in a base64 encoded 'data' parameter
+    # eSewa le result base64 encoded 'data' parameter ma dincha
     encoded_data = request.GET.get("data")
     if not encoded_data:
         return redirect("store")
@@ -123,16 +123,16 @@ def payment_success(request):
     if map_data.get("status") == "COMPLETE":
         transaction_id = map_data.get("transaction_code")
 
-        # We split the UUID to get our original order number (before the dash)
-        # e.g., "202412311-abcde" -> "202412311"
+        # UUID split garera original order number (dash agadi ko) nikalne
+        # jastai "202412311-abcde" -> "202412311"
         raw_uuid = map_data.get("transaction_uuid")
         order_number = raw_uuid.split("-")[0]
 
         try:
-            # 1. Update Order status
+            # 1. Order status update garne
             order = Order.objects.get(order_number=order_number, is_ordered=False)
 
-            # 2. Create and Save Payment details
+            # 2. Payment details create ra save garne
             payment = Payment(
                 user=order.user,
                 payment_id=transaction_id,
@@ -146,7 +146,7 @@ def payment_success(request):
             order.is_ordered = True
             order.save()
 
-            # --- SEND EMAIL TO CUSTOMER ---
+            # --- Customer lai email pathaune ---
             try:
                 mail_subject = "Thank you for your order!"
                 message = render_to_string(
@@ -160,12 +160,12 @@ def payment_success(request):
                 send_email = EmailMessage(mail_subject, message, to=[to_email])
                 send_email.send()
             except Exception as e:
-                # If email fails, we don't want to crash the whole success page
-                # You can log this error if you have logging set up
+                # Email fail bhaye pani success page crash nahos
+                # Logging setup cha bhane yo error log garna milcha
                 print(f"Email failed to send: {e}")
-            # --- EMAIL END ---
+            # --- Email section end ---
 
-            # 3. Move CartItems to OrderProduct table
+            # 3. CartItems lai OrderProduct table ma saraune
             cart_items = CartItem.objects.filter(user=order.user)
             for item in cart_items:
                 order_product = OrderProduct()
@@ -178,10 +178,10 @@ def payment_success(request):
                 order_product.ordered = True
                 order_product.save()
 
-            # 4. Clear the Cart
+            # 4. Cart clear garne
             CartItem.objects.filter(user=order.user).delete()
 
-            # 5. Send order number and transaction id back to user
+            # 5. User lai order number ra transaction id pathaune
             context = {
                 "order": order,
                 "transID": transaction_id,

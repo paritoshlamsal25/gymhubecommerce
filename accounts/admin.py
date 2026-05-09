@@ -55,7 +55,7 @@ class MyAdminSite(admin.AdminSite):
         filtered_orders = Order.objects.filter(order_date_q)
         filtered_users = Account.objects.filter(user_date_q)
 
-        # Category Distribution Data
+        # Category distribution ko data
         category_data = (
             filtered_products.values("category__category_name")
             .annotate(count=Count("id"))
@@ -66,7 +66,7 @@ class MyAdminSite(admin.AdminSite):
         ]
         category_counts = [item["count"] for item in category_data]
 
-        # Product Stock Status
+        # Product stock ko status
         products_in_stock = filtered_products.filter(
             stock__gt=0, is_available=True
         ).count()
@@ -77,12 +77,12 @@ class MyAdminSite(admin.AdminSite):
             Q(stock=0) | Q(is_available=False)
         ).count()
 
-        # Order Status Distribution
+        # Order status ko distribution
         order_status_data = filtered_orders.values("status").annotate(count=Count("id"))
         order_labels = [item["status"] for item in order_status_data]
         order_counts = [item["count"] for item in order_status_data]
 
-        # Monthly Orders
+        # Mahina anusar orders
         today = datetime.now().date()
         monthly_orders = []
         month_labels = []
@@ -127,7 +127,7 @@ class MyAdminSite(admin.AdminSite):
                 monthly_orders.append(count)
                 month_labels.append(month_start.strftime("%b %Y"))
 
-        # User Statistics
+        # User statistics
         total_users = filtered_users.count()
         active_users = filtered_users.filter(is_active=True).count()
         admin_users = filtered_users.filter(is_admin=True).count()
@@ -141,7 +141,7 @@ class MyAdminSite(admin.AdminSite):
             ).count()
             new_users_label = "New Users (Month)"
 
-        # Top Products by Orders
+        # Orders anusar top products
         top_products_data = (
             OrderProduct.objects.filter(order__in=filtered_orders)
             .values("product__product_name")
@@ -170,24 +170,24 @@ class MyAdminSite(admin.AdminSite):
             orders_subtitle = "Monthly order volume"
 
         context = {
-            # Category Chart Data
+            # Category chart ko data
             "category_labels_json": json.dumps(category_labels),
             "category_counts_json": json.dumps(category_counts),
-            # Stock Status Data
+            # Stock status ko data
             "stock_labels_json": json.dumps(["In Stock", "Low Stock", "Out of Stock"]),
             "stock_counts_json": json.dumps(
                 [products_in_stock, products_low_stock, products_out_of_stock]
             ),
-            # Order Status Data
+            # Order status ko data
             "order_labels_json": json.dumps(order_labels),
             "order_counts_json": json.dumps(order_counts),
-            # Monthly Orders Data
+            # Monthly orders ko data
             "month_labels_json": json.dumps(month_labels),
             "monthly_orders_json": json.dumps(monthly_orders),
-            # Top Products Data
+            # Top products ko data
             "top_product_names_json": json.dumps(top_product_names),
             "top_product_quantities_json": json.dumps(top_product_quantities),
-            # Summary Statistics
+            # Summary statistics
             "total_products": filtered_products.count(),
             "total_categories": total_categories,
             "total_orders": filtered_orders.count(),
@@ -198,7 +198,7 @@ class MyAdminSite(admin.AdminSite):
             "new_users_label": new_users_label,
             "products_in_stock": products_in_stock,
             "products_low_stock": products_low_stock,
-            # Date Filter Context
+            # Date filter ko context
             "start_date_value": start_date.isoformat() if start_date else "",
             "end_date_value": end_date.isoformat() if end_date else "",
             "is_date_filtered": bool(start_date or end_date),

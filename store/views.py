@@ -16,7 +16,7 @@ from .algorithms import (
 )
 
 
-# Create your views here.
+# Yaha views banaune thau ho.
 def store(request, category_slug=None):
     categories = None
     products = None
@@ -27,11 +27,11 @@ def store(request, category_slug=None):
     else:
         products = Product.objects.all().filter(is_available=True)
 
-    # Price Filter
+    # Price ko adharma filter
     min_price = request.GET.get("min_price")
     max_price = request.GET.get("max_price")
 
-    # Sorting
+    # Data sort garne section
     sort_by = request.GET.get("sort", "")
     product_list = list(products.select_related("category"))
     product_list = filter_products_by_price(
@@ -59,7 +59,7 @@ def store(request, category_slug=None):
 
     product_count = len(product_list)
 
-    # Pagination
+    # Page-page ma data dekhaune
     paginator = Paginator(product_list, 6)
     page = request.GET.get("page")
     paged_products = paginator.get_page(page)
